@@ -1,0 +1,174 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   Clinical Journal
+   --------------------------------------------------------------------------
+   Editorial rather than app-like: cream paper, serif headings, hairline rules
+   instead of boxes, and one accent — blue ink, the colour a marker actually
+   annotates a paper in. Dark mode is a separately chosen palette with its own
+   chart ramp, not an automatic flip: the ground turns cool there, because a
+   blue accent on a warm brown-black goes muddy.
+   ========================================================================== */
+
+@layer base {
+  :root {
+    /* ---- paper ---- */
+    --background: 36 33% 96%;      /* #FAF7F2 */
+    --card: 40 50% 99%;
+    --card-foreground: 36 10% 12%;
+    --popover: 40 50% 99%;
+    --popover-foreground: 36 10% 12%;
+    --foreground: 36 10% 12%;      /* #221F1C */
+
+    --muted: 36 22% 93%;
+    --muted-foreground: 33 8% 36%; /* #625C53 */
+
+    --secondary: 36 22% 92%;
+    --secondary-foreground: 36 10% 18%;
+
+    /* ---- the ink ---- */
+    --primary: 204 60% 28%;        /* #1B4F72 prussian */
+    --primary-foreground: 40 50% 98%;
+    --accent: 204 40% 93%;         /* faint ink wash */
+    --accent-foreground: 204 60% 24%;
+
+    --destructive: 204 60% 28%;
+    --destructive-foreground: 40 50% 98%;
+
+    --border: 34 24% 86%;          /* #E3DCD1 hairline */
+    --input: 34 24% 86%;
+    --ring: 204 60% 28%;
+
+    --hairline: 34 24% 86%;
+    --wrong: 33 6% 55%;
+    --radius: 0.0625rem;
+
+    /* ---- chart ramp: pale → ink blue, stepped on cream ---- */
+    --c1: #e6ecf1;
+    --c2: #ccdae4;
+    --c3: #abc0d0;
+    --c4: #88a4ba;
+    --c5: #6786a0;
+    --c6: #476882;
+    --c7: #294962;
+    --c-ink: #294962;
+    --c-accent: #1b4f72;
+    --c-grid: #e4e5e2;
+    --c-empty: #eef0f0;
+    --c-surface: #fffdfa;
+  }
+
+  [data-theme="dark"] {
+    /* ---- after hours: cool near-black, so the blue stays blue ---- */
+    --background: 214 14% 9%;      /* #14171B */
+    --card: 213 13% 12%;           /* #1B1F24 */
+    --card-foreground: 210 14% 91%;
+    --popover: 213 13% 12%;
+    --popover-foreground: 210 14% 91%;
+    --foreground: 210 14% 91%;     /* #E7EAEE */
+
+    --muted: 213 11% 16%;
+    --muted-foreground: 210 9% 63%;/* #99A1AA */
+
+    --secondary: 213 11% 17%;
+    --secondary-foreground: 210 14% 89%;
+
+    /* prussian is unreadable on a dark ground — step up, same hue family */
+    --primary: 206 56% 63%;        /* #6BA8D6 */
+    --primary-foreground: 214 14% 9%;
+    --accent: 206 24% 18%;
+    --accent-foreground: 206 56% 74%;
+
+    --destructive: 206 56% 63%;
+    --destructive-foreground: 214 14% 9%;
+
+    --border: 213 10% 21%;
+    --input: 213 10% 21%;
+    --ring: 206 56% 63%;
+
+    --hairline: 213 10% 21%;
+    --wrong: 212 7% 46%;
+
+    /* ---- chart ramp re-stepped against the dark ground, running the
+           other way: dark → light, or high scores vanish into the page ---- */
+    --c1: #1e2830;
+    --c2: #26343f;
+    --c3: #334859;
+    --c4: #456177;
+    --c5: #5c7e98;
+    --c6: #7da2bb;
+    --c7: #a6c5db;
+    --c-ink: #a6c5db;
+    --c-accent: #6ba8d6;
+    --c-grid: #232a31;
+    --c-empty: #1a1f25;
+    --c-surface: #1b1f24;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue",
+      Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    font-feature-settings: "kern" 1, "liga" 1;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: hsl(var(--accent));
+  }
+}
+
+@layer components {
+  /* The journal voice: an old-style serif for anything titular. */
+  .font-display {
+    font-family: Charter, "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia,
+      ui-serif, serif;
+    font-weight: 600;
+    letter-spacing: -0.012em;
+  }
+  /* Running heads — letterspaced small caps, the way a journal labels a section. */
+  .eyebrow {
+    @apply text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground;
+  }
+  .plate {
+    font-family: Charter, "Iowan Old Style", Palatino, Georgia, ui-serif, serif;
+    font-variant-numeric: lining-nums;
+    letter-spacing: 0.06em;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+  /* A rule with the weight of a printed one, not a UI border. */
+  .rule-heavy {
+    border-top: 2px solid hsl(var(--foreground));
+  }
+}
+
+.rail::-webkit-scrollbar {
+  height: 4px;
+  width: 4px;
+}
+.rail::-webkit-scrollbar-track {
+  background: transparent;
+}
+.rail::-webkit-scrollbar-thumb {
+  background: hsl(var(--hairline));
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
