@@ -1,0 +1,10 @@
+node_modules
+.DS_Store
+*.local
+
+# TypeScript build artefacts. `tsc -b` can emit .js next to the .tsx sources;
+# those must never be committed, because a stale sibling .js would win module
+# resolution over the .tsx it was compiled from.
+*.tsbuildinfo
+src/**/*.js
+src/**/*.d.ts
